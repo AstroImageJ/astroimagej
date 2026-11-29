@@ -22,6 +22,7 @@ public final class GpuMaxima {
     public static final byte MAXIMUM = 1;
     /// Device+backend to run on. Empty string -> Auto mode
     public static final Property<String> GPU_DEVICE = new Property<>("", GpuMaxima.class);
+    private static final boolean DISABLE_GPU = Boolean.getBoolean("aij.gpu.disabled");
     /// ID of the device that failed at runtime; it is not retried this session, but choosing another one is.
     private static volatile String failedId;
     private static List<Device> devices;
@@ -38,6 +39,11 @@ public final class GpuMaxima {
     /// Discover all devices
     public static synchronized List<Device> devices() {
         if (devices != null) {
+            return devices;
+        }
+
+        if (DISABLE_GPU) {
+            devices = Collections.emptyList();
             return devices;
         }
 

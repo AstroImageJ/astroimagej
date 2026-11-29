@@ -198,13 +198,19 @@ public class Astrometry { //implements KeyListener
                     "Plate Solving...", Color.GREEN);
             warning.setImage(impOriginal);
 
-            if (OverlayCanvas.getOverlayCanvas(impOriginal) instanceof OverlayCanvas o) {
-                o.add(warning);
-                o.repaintOverlay();
-            }
             // Wait for the warning to show
             try {
-                SwingUtilities.invokeAndWait(() -> {});
+                AnnotateRoi finalWarning = warning;
+                SwingUtilities.invokeAndWait(() -> {
+                    if (OverlayCanvas.getOverlayCanvas(impOriginal) instanceof OverlayCanvas o) {
+                        o.add(finalWarning);
+                        o.repaintOverlay();
+                    }
+
+                    if (impOriginal.getCanvas() instanceof AstroCanvas a) {
+                        a.render();
+                    }
+                });
             } catch (InterruptedException | InvocationTargetException _) {
             }
 

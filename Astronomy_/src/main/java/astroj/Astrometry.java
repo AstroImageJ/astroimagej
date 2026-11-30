@@ -259,6 +259,12 @@ public class Astrometry { //implements KeyListener
             impOriginal.unlock();
             if (skipImageUpdate()) {
                 impOriginal.setSliceWithoutUpdate(slice);
+                // Repaint to update stack slice counter in subtitles
+                SwingUtilities.invokeLater(() -> {
+                    if (impOriginal.getWindow() instanceof AstroStackWindow asw) {
+                        asw.repaint();
+                    }
+                });
             } else {
                 try {
                     SwingUtilities.invokeAndWait(() -> impOriginal.setSlice(slice));

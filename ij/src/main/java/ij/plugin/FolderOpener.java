@@ -802,6 +802,8 @@ public class FolderOpener implements PlugIn, TextListener {
 		gd.addToSameRow();
 		gd.addCheckbox("Ignore Borders", PixelPatcher.IGNORE_BORDERS.get());
 		gd.addNumericField("Ignore regions larger than", PixelPatcher.REGION_LIMIT.get(), 0, 9, "pixels when patching");
+		gd.addToSameRow();
+		gd.addButton("BPM Help", _ -> BrowserLauncher.open("https://astroimagej.com/guides/bpm-file/"));
 		gd.addSeparator();
 
 		gd.addCheckbox("Sort names numerically", sortFileNames);

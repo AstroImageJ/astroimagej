@@ -1,5 +1,6 @@
 {
     "version": "6.1.0.00",
+    "message": "This version has been deprecated due to a known virtual stack problem. It is recommended to install a later version instead",
     "artifacts": [
         {
             "name": "AstroImageJ-6.1.0.00-linux-x64.tgz",

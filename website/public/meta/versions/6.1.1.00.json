@@ -1,0 +1,70 @@
+{
+    "version": "6.1.1.00",
+    "artifacts": [
+        {
+            "name": "AstroImageJ-6.1.1.00-linux-x64.tgz",
+            "url": "https://github.com/AstroImageJ/astroimagej/releases/download/6.1.1.00/AstroImageJ-6.1.1.00-linux-x64.tgz",
+            "sha256": "b294b41b2192fefdc4fb9f668f5cd8e6444b88d73247787de38b8db874d96172",
+            "os": [
+                "LINUX"
+            ],
+            "arch": [
+                "AMD64"
+            ],
+            "signatureUrl": "https://astroimagej.com/meta/signatures/6.1.1.00/AstroImageJ-6.1.1.00-linux-x64.tgz.sigstore.json",
+            "signatureSha256": "eb208861139632e15e8ae9c6a00eb5b1829c102ce21ed702db6db4150f40fa4e"
+        },
+        {
+            "name": "AstroImageJ-6.1.1.00-linux-aarch64.tgz",
+            "url": "https://github.com/AstroImageJ/astroimagej/releases/download/6.1.1.00/AstroImageJ-6.1.1.00-linux-aarch64.tgz",
+            "sha256": "9942414169ab4682f697851bc450f0fdbe322d70d657ad70d3aea513709674a0",
+            "os": [
+                "LINUX"
+            ],
+            "arch": [
+                "ARM64"
+            ],
+            "signatureUrl": "https://astroimagej.com/meta/signatures/6.1.1.00/AstroImageJ-6.1.1.00-linux-aarch64.tgz.sigstore.json",
+            "signatureSha256": "04399562dc8c861b352461173d8b2d71b11c347d3ab8776fadc1d1d2cfc70f5b"
+        },
+        {
+            "name": "AstroImageJ-6.1.1.00-mac-x64.pkg",
+            "url": "https://github.com/AstroImageJ/astroimagej/releases/download/6.1.1.00/AstroImageJ-6.1.1.00-mac-x64.pkg",
+            "sha256": "5214e3a59938360758e2a13d8790503306edf2de946d214a7e205ddc46906664",
+            "os": [
+                "MAC"
+            ],
+            "arch": [
+                "AMD64"
+            ],
+            "signatureUrl": "https://astroimagej.com/meta/signatures/6.1.1.00/AstroImageJ-6.1.1.00-mac-x64.pkg.sigstore.json",
+            "signatureSha256": "8a5aa676983a94e3142a233d3687e32d426cb49ac80dabbcaee992f01b71a529"
+        },
+        {
+            "name": "AstroImageJ-6.1.1.00-mac-aarch64.pkg",
+            "url": "https://github.com/AstroImageJ/astroimagej/releases/download/6.1.1.00/AstroImageJ-6.1.1.00-mac-aarch64.pkg",
+            "sha256": "f216b5c0381842e3670472eebf7db8a342e5b42b466a3954b4f52d21d1c11198",
+            "os": [
+                "MAC"
+            ],
+            "arch": [
+                "ARM64"
+            ],
+            "signatureUrl": "https://astroimagej.com/meta/signatures/6.1.1.00/AstroImageJ-6.1.1.00-mac-aarch64.pkg.sigstore.json",
+            "signatureSha256": "593edfbcb282aa144f60980920ba6c6fdc1707fc0aff2e0321ff8e40cfb2b40a"
+        },
+        {
+            "name": "AstroImageJ-6.1.1.00-windows-x64.msi",
+            "url": "https://github.com/AstroImageJ/astroimagej/releases/download/6.1.1.00/AstroImageJ-6.1.1.00-windows-x64.msi",
+            "sha256": "d2e480af0ca8bc3357671b3562afed03bdf6dea52b38b133859b30faf34cce46",
+            "os": [
+                "WINDOWS"
+            ],
+            "arch": [
+                "AMD64"
+            ],
+            "signatureUrl": "https://astroimagej.com/meta/signatures/6.1.1.00/AstroImageJ-6.1.1.00-windows-x64.msi.sigstore.json",
+            "signatureSha256": "c3f5148e12cc8cc04d5049b86b7f293d8038a1b9b4951058030c71fe096e9cea"
+        }
+    ]
+}

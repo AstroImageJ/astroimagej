@@ -5,6 +5,12 @@
     },
     "versions": [
         {
+            "version": "6.1.1.00",
+            "url": "https://astroimagej.com/meta/versions/6.1.1.00.json",
+            "type": "RELEASE",
+            "releaseTime": "2026-12-01T16:32:57.759660740Z"
+        },
+        {
             "version": "6.1.0.00",
             "url": "https://astroimagej.com/meta/versions/6.1.0.00.json",
             "type": "RELEASE",

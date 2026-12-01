@@ -2056,15 +2056,22 @@ public class ImagePlus implements ImageObserver, Measurements, Cloneable {
 					if (props!=null)
 						setProperty("FHT", props.get("FHT"));
 				}
-				if (ip2!=null) pixels=ip2.getPixels();
+				if (ip2!=null) {
+					pixels = ip2.getPixels();
+					if (ip != null) {
+						ip.setBadPixels(ip2.getBadPixels());
+					}
+				}
 			} else
 				pixels = stack.getPixels(currentSlice);
 			if (ip!=null && pixels!=null) {
 				try {
 					var pxf = pixels;
-					ScopedValue.where(ImageStack.PRESERVE_BPM, true).run(() -> ip.setPixels(pxf));
+					ScopedValue.where(ImageStack.PRESERVE_BPM, !stack.isVirtual()).run(() -> ip.setPixels(pxf));
 					ip.setSnapshotPixels(null);
-					ip.setBadPixels(stack.getBadPixels(n));
+                    if (!stack.isVirtual()) {
+						ip.setBadPixels(stack.getBadPixels(n));
+                    }
 				} catch(Exception e) {}
 			} else {
 				ImageProcessor ip2 = stack.getProcessor(n);

@@ -778,7 +778,7 @@ public class AstroCanvas extends OverlayCanvas {
     private void drawBadPixels(Graphics2D g2) {
         var ip = imp.getProcessor();
         var badPixels = ip.getBadPixels();
-        if (badPixels == null || badPixels.isEmpty()) {
+        if ((badPixels == null || badPixels.isEmpty())) {
             badPixels = imp.getStack().getBadPixels(imp.getCurrentSlice());
             if (badPixels == null || badPixels.isEmpty()) {
                 return;

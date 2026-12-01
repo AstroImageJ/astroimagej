@@ -201,8 +201,9 @@ public class ImageStack {
 
 	@AstroImageJ(reason = "Support getting a slices BPM")
 	public Collection<PixelPatcher.BpmPixel> getBadPixels(int n) {
-		if (n<1 || n>nSlices)
-			throw new IllegalArgumentException(outOfRange+n);
+		if (n<1 || n>nSlices) {
+			return null;
+		}
 		if (badPixels == null || badPixels.isEmpty())
 			return null;
 		return badPixels.get(n-1);

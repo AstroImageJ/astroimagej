@@ -1,76 +1,5 @@
 package Astronomy;
 
-import static Astronomy.MultiPlot_.excludedHeadSamples;
-import static Astronomy.MultiPlot_.fitDetrendComboBox;
-import static Astronomy.MultiPlot_.inputAverageOverSize;
-import static Astronomy.MultiPlot_.isRefStar;
-import static Astronomy.MultiPlot_.mainpanel;
-import static Astronomy.MultiPlot_.measurementsWindow;
-import static Astronomy.MultiPlot_.nn;
-import static Astronomy.MultiPlot_.numAps;
-import static Astronomy.MultiPlot_.p12;
-import static Astronomy.MultiPlot_.plotY;
-import static Astronomy.MultiPlot_.residual;
-import static Astronomy.MultiPlot_.selectedRowEnd;
-import static Astronomy.MultiPlot_.selectedRowStart;
-import static Astronomy.MultiPlot_.setNewStars;
-import static Astronomy.MultiPlot_.table;
-import static Astronomy.MultiPlot_.tableName;
-import static Astronomy.MultiPlot_.updateOneFit;
-import static Astronomy.MultiPlot_.updatePlot;
-import static Astronomy.MultiPlot_.updatePlotRunning;
-import static Astronomy.MultiPlot_.useDMarker1;
-import static Astronomy.MultiPlot_.useDMarker4;
-import static Astronomy.MultiPlot_.useTransitFit;
-import static Astronomy.MultiPlot_.y;
-import static Astronomy.MultiPlot_.yerr;
-
-import java.awt.CardLayout;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.Frame;
-import java.math.BigDecimal;
-import java.math.BigInteger;
-import java.math.RoundingMode;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Hashtable;
-import java.util.LinkedList;
-import java.util.Locale;
-import java.util.Objects;
-import java.util.TreeSet;
-import java.util.concurrent.CompletionService;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ExecutorCompletionService;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.SynchronousQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import java.util.function.BiFunction;
-import java.util.regex.Pattern;
-
-import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JCheckBox;
-import javax.swing.JComboBox;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JSpinner;
-import javax.swing.JTextField;
-import javax.swing.JToggleButton;
-import javax.swing.SpinnerNumberModel;
-import javax.swing.SpringLayout;
-import javax.swing.SwingConstants;
-import javax.swing.SwingUtilities;
-import javax.swing.border.TitledBorder;
-
 import Astronomy.multiplot.optimization.BicFitting;
 import Astronomy.multiplot.optimization.CompStarFitting;
 import Astronomy.multiplot.optimization.Optimizer;
@@ -88,6 +17,19 @@ import ij.astro.util.UIHelper;
 import ij.measure.ResultsTable;
 import ij.util.ArrayUtil;
 import ij.util.FontUtil;
+
+import javax.swing.*;
+import javax.swing.border.TitledBorder;
+import java.awt.*;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.math.RoundingMode;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.function.BiFunction;
+import java.util.regex.Pattern;
+
+import static Astronomy.MultiPlot_.*;
 
 public class FitOptimization implements AutoCloseable {
     protected static final String PREFS_ENABLELOG = "fitoptimization.enablelog";
@@ -211,7 +153,6 @@ public class FitOptimization implements AutoCloseable {
 
     public Component makeFitOptimizationPanel() {
         JPanel fitOptimizationPanel = new JPanel(new SpringLayout());
-        fitOptimizationPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(MultiPlot_.mainBorderColor, 1), "Fit Optimization", TitledBorder.LEFT, TitledBorder.TOP, MultiPlot_.b12, Color.darkGray));
 
         var outlierRemoval = new JPanel(new SpringLayout());
         outlierRemoval.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(MultiPlot_.subBorderColor, 1), "Outlier Removal", TitledBorder.CENTER, TitledBorder.TOP, MultiPlot_.p11, Color.darkGray));
@@ -448,6 +389,9 @@ public class FitOptimization implements AutoCloseable {
 
         UIHelper.recursiveFontSetter(fitOptimizationPanel, p12);
         undoButton.setFont(undoFont);
+
+        fitOptimizationPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(MultiPlot_.mainBorderColor, 1), "Fit Optimization", TitledBorder.LEFT, TitledBorder.TOP, MultiPlot_.b12, Color.darkGray));
+
         return fitOptimizationPanel;
     }
 

@@ -1648,7 +1648,7 @@ public class Photometer {
                         back2 = useFma ? Math.fma(d, d, back2) : back2 + d * d;
                         backCount++;
                         if (usePlaneLocal) {
-                            plane.addPoint(is[i], js[i], d);
+                            plane.addPoint((double) is[i] - xpix + Centroid.PIXELCENTER, (double) js[i] - ypix + Centroid.PIXELCENTER, d);
                         }
                     } else if (markRemovedPixels) {
                         addPixelRoi(imp,is[i], js[i]);

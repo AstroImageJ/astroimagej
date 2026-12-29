@@ -73,7 +73,7 @@ public class FitLightCurveChi2 implements UserFunction {
         double u1 = priorCenter[5];  //quadratic limb darkening parameter 1
         double u2 = priorCenter[6];  //quadratic limb darkening parameter 2
         double e = forceCircularOrbit[curve] ? 0.0 : eccentricity[curve];
-        double ohm = forceCircularOrbit[curve] ? 0.0 : omega[curve];
+        double ohm = forceCircularOrbit[curve] ? 0.0 : Math.toRadians(omega[curve]);
         double b = 0.0;
         double[] lcModel = null;
         if (useTransitFit[curve]) {
@@ -136,15 +136,15 @@ public class FitLightCurveChi2 implements UserFunction {
                             0.0 :
                             eccentricity[curve]) * Math.sin(forceCircularOrbit[curve] ?
                     0.0 :
-                    omega[curve]))) / 2.0;
+                    Math.toRadians(omega[curve])))) / 2.0;
             if (!lockToCenter[curve][3] && ((tc - halfdur > max - 0.007 || tc + halfdur < min + 0.007))) {
                 return Double.NaN;
             }
             if (!lockToCenter[curve][2] && (ar < (1.0 + p0))) {
                 chi2 = Double.POSITIVE_INFINITY;  //boundary check that planet does not orbit within star
-            } else if ((!lockToCenter[curve][2] || !lockToCenter[curve][4]) && ((ar * Math.cos(incl) * (1.0 - e * e) / (1.0 + e * Math.sin(ohm * Math.PI / 180.0))) >= 1.0 + p0)) {
+            } else if ((!lockToCenter[curve][2] || !lockToCenter[curve][4]) && ((ar * Math.cos(incl) * (1.0 - e * e) / (1.0 + e * Math.sin(ohm))) >= 1.0 + p0)) {
                 if (!lockToCenter[curve][4] && autoUpdatePrior[curve][4]) {
-                    priorCenter[4] = Math.round(10.0 * Math.acos((0.5 + p0) * (1.0 + e * Math.sin(ohm * Math.PI / 180.0)) / (ar * (1.0 - e * e))) * 180.0 / Math.PI) / 10.0;
+                    priorCenter[4] = Math.round(10.0 * Math.acos((0.5 + p0) * (1.0 + e * Math.sin(ohm)) / (ar * (1.0 - e * e))) * 180.0 / Math.PI) / 10.0;
                     if (Double.isNaN(priorCenter[4])) {
                         priorCenter[4] = 89.9;
                     }
@@ -209,7 +209,7 @@ public class FitLightCurveChi2 implements UserFunction {
         double u1 = priorCenter[5];  //quadratic limb darkening parameter 1
         double u2 = priorCenter[6];  //quadratic limb darkening parameter 2
         double e = forceCircularOrbit[curve] ? 0.0 : eccentricity[curve];
-        double ohm = forceCircularOrbit[curve] ? 0.0 : omega[curve];
+        double ohm = forceCircularOrbit[curve] ? 0.0 : Math.toRadians(omega[curve]);
         double b = 0.0;
 
         if (useTransitFit[curve]) {
@@ -275,9 +275,9 @@ public class FitLightCurveChi2 implements UserFunction {
 
             if (!lockToCenter[curve][2] && (ar < (1.0 + p0))) {
                 return Double.NaN;  //boundary check that planet does not orbit within star
-            } else if ((!lockToCenter[curve][2] || !lockToCenter[curve][4]) && ((ar * Math.cos(incl) * (1.0 - e * e) / (1.0 + e * Math.sin(ohm * Math.PI / 180.0))) >= 1.0 + p0)) {
+            } else if ((!lockToCenter[curve][2] || !lockToCenter[curve][4]) && ((ar * Math.cos(incl) * (1.0 - e * e) / (1.0 + e * Math.sin(ohm))) >= 1.0 + p0)) {
                 /*if (!lockToCenter[curve][4] && autoUpdatePrior[curve][4]) {
-                    priorCenter[curve][4] = Math.round(10.0 * Math.acos((0.5 + p0) * (1.0 + e * Math.sin(ohm * Math.PI / 180.0)) / (ar * (1.0 - e * e))) * 180.0 / Math.PI) / 10.0;
+                    priorCenter[curve][4] = Math.round(10.0 * Math.acos((0.5 + p0) * (1.0 + e * Math.sin(ohm)) / (ar * (1.0 - e * e))) * 180.0 / Math.PI) / 10.0;
                     if (Double.isNaN(priorCenter[curve][4])) priorCenter[curve][4] = 89.9;
                     priorCenterSpinner[curve][4].setValue(priorCenter[curve][4]);
                 }*/

@@ -2209,7 +2209,7 @@ public class IJU {
 
         double trueanom = tl.trueAnon(omega);
         double eccenanom = 2.0 * atan(sqrt((1.0 - e) / (1.0 + e)) * tan((trueanom) / 2.0));
-        var M = eccenanom - e * sin(e);
+        var M = eccenanom - e * sin(eccenanom);
         var phase = M / (2*PI);
         if (phase < 0) phase += 1;
         return phase;
